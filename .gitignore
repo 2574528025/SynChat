@@ -1,0 +1,24 @@
+# Node / Electron
+node_modules/
+.npmcache/
+.test-home/
+desktop/dist/
+*.log
+
+# 大体积成品与上游构建产物（见 Releases）
+*.apk
+*.apk.idsig
+*.zip
+SynChat.exe
+!desktop/bin/syncthing.exe
+
+# 安卓构建缓存 / 本地配置
+android-build/
+.gradle/
+/local.properties
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

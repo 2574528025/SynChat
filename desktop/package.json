@@ -1,0 +1,47 @@
+{
+  "name": "synchat",
+  "version": "1.0.0",
+  "description": "基于 Syncthing 的聊天式跨设备文件传输桌面应用",
+  "main": "main.js",
+  "author": "SynChat",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.synchat.app",
+    "productName": "SynChat",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/syncthing.exe",
+        "to": "bin/syncthing.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "portable": {
+      "artifactName": "SynChat-便携版.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-builder": "24.13.3"
+  }
+}

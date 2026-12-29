@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynChat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>SynChat</span>
+        </div>
+        <button class="icon-btn" id="addDeviceBtn" title="添加设备">+</button>
+      </div>
+      <div class="my-id" id="myIdBox" title="点击复制我的设备 ID">
+        <span class="my-id-label">我的设备 ID</span>
+        <span class="my-id-value" id="myIdValue">加载中…</span>
+      </div>
+      <div class="device-list" id="deviceList"></div>
+      <div class="statusbar" id="statusbar">
+        <span class="status-dot" id="engineDot"></span>
+        <span id="engineText">引擎启动中…</span>
+      </div>
+    </aside>
+
+    <main class="chat" id="chatArea">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon"></div>
+        <h2>选择一个设备开始传输</h2>
+        <p>把文件拖进聊天窗口，即可点对点发送到对方设备</p>
+      </div>
+
+      <div class="chat-inner hidden" id="chatInner">
+        <div class="chat-head">
+          <div class="chat-title">
+            <span class="chat-name" id="chatName">设备</span>
+            <span class="chat-conn" id="chatConn"></span>
+          </div>
+          <div class="chat-actions">
+            <button class="text-btn" id="openFolderBtn" title="打开接收文件夹">接收文件夹</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="composer" id="dropZone">
+          <div class="drop-hint" id="dropHint">
+            <span class="drop-icon"></span>
+            <span>把文件拖到这里发送，或</span>
+            <button class="link-btn" id="pickBtn">选择文件</button>
+          </div>
+          <div class="drop-active" id="dropActive">松手即可发送</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="addModal">
+    <div class="modal-mask" id="modalMask"></div>
+    <div class="modal-card">
+      <h3>添加设备</h3>
+      <p class="modal-desc">输入对方的设备 ID，双方需互相添加才能同步。</p>
+      <label>设备 ID</label>
+      <input type="text" id="inputDeviceId" placeholder="例如：ABCDEFG-XXXXXXX-..." autocomplete="off">
+      <label>备注名称</label>
+      <input type="text" id="inputName" placeholder="例如：家里的 MacBook">
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelAdd">取消</button>
+        <button class="btn-primary" id="confirmAdd">添加</button>
+      </div>
+      <div class="modal-error" id="modalError"></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SynChat × 安卓 配对指南</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #1f2430;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+    padding: 32px 16px 64px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .9; font-size: 15px; }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,.18);
+    border-radius: 20px; padding: 3px 12px; font-size: 12px; margin-top: 12px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.03);
+  }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .num {
+    flex: 0 0 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .step h2 { margin: 2px 0 10px; font-size: 18px; }
+  .step .body { flex: 1; }
+  ol, ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  code {
+    background: #f3f4f6; border: 1px solid var(--line);
+    border-radius: 5px; padding: 1px 6px; font-size: 13px;
+    font-family: Consolas, Monaco, monospace; color: #b91c1c;
+  }
+  .tip {
+    border-left: 4px solid var(--accent); background: var(--accent-soft);
+    border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 12px 0; font-size: 14px;
+  }
+  .warn {
+    border-left: 4px solid var(--warn); background: var(--warn-soft);
+    border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 12px 0; font-size: 14px;
+  }
+  .ok {
+    border-left: 4px solid var(--ok); background: var(--ok-soft);
+    border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 12px 0; font-size: 14px;
+  }
+  .calc {
+    background: #0f172a; color: #e2e8f0; border-radius: 12px;
+    padding: 18px 20px; margin: 14px 0;
+  }
+  .calc label { display: block; font-size: 13px; margin-bottom: 6px; color: #94a3b8; }
+  .calc input {
+    width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155;
+    background: #1e293b; color: #f8fafc; font-family: Consolas, monospace; font-size: 14px;
+  }
+  .calc .out {
+    margin-top: 12px; padding: 12px; background: #1e293b;
+    border-radius: 8px; border: 1px solid #334155;
+  }
+  .calc .out span { color: #94a3b8; font-size: 12px; }
+  .calc .out strong {
+    display: block; font-family: Consolas, monospace;
+    font-size: 20px; color: #4ade80; margin-top: 4px; word-break: break-all;
+  }
+  .copy {
+    margin-top: 10px; background: #2563eb; color: #fff; border: none;
+    border-radius: 7px; padding: 8px 16px; cursor: pointer; font-size: 13px;
+  }
+  .copy:hover { background: #1d4ed8; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+  th { background: #f9fafb; font-weight: 600; }
+  .flow {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--accent-soft); border-radius: 10px; padding: 14px; margin: 12px 0;
+  }
+  .flow .box {
+    background: #fff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 8px 14px; font-weight: 600; font-size: 14px;
+  }
+  .flow .arrow { color: var(--accent); font-weight: 700; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>SynChat × 安卓 配对指南</h1>
+  <p>让 Windows 桌面和安卓手机跨网点对点传文件，不经第三方服务器</p>
+  <span class="badge">桌面端 SynChat + 安卓端 Syncthing-Fork</span>
+</header>
+
+<div class="card">
+  <div class="step">
+    <div class="num">i</div>
+    <div class="body">
+      <h2>先理解一件事</h2>
+      <p>SynChat 底层就是 Syncthing。每台设备有一个<b>设备 ID</b>（身份），文件通过一个<b>共享文件夹</b>同步。两端要互加设备 ID，并且建<b>相同文件夹 ID</b> 的文件夹，才能互相传文件。</p>
+      <div class="flow">
+        <span class="box">桌面 SynChat</span>
+        <span class="arrow">⇄ 设备 ID 互认 ⇄</span>
+        <span class="box">手机 Syncthing-Fork</span>
+      </div>
+      <div class="warn">
+        <b>最容易卡住的点：</b>桌面端给每个设备建的文件夹 ID 是自动生成的（形如 <code>chat-ABC1234</code>）。手机端建文件夹时，文件夹 ID 必须和它<b>完全一致</b>，否则不会同步。下面的计算器帮你自动算出来。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step">
+    <div class="num">1</div>
+    <div class="body">
+      <h2>准备两端应用</h2>
+      <ul>
+        <li><b>Windows：</b>双击运行 <code>SynChat.exe</code>，左下角显示"传输引擎已就绪"。</li>
+        <li><b>安卓：</b>安装 <code>Syncthing-Fork</code>（之前给的 61MB APK），首次启动后把它加入<b>电池优化白名单</b>，否则后台会被杀。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step">
+    <div class="num">2</div>
+    <div class="body">
+      <h2>拿到双方的设备 ID</h2>
+      <ul>
+        <li><b>桌面：</b>SynChat 界面顶部"我的设备 ID"，点一下复制。</li>
+        <li><b>手机：</b>打开 Syncthing-Fork，在主界面或"设置 → 设备"里找到<b>设备 ID</b>（一长串字符），记下来。</li>
+      </ul>
+      <div class="tip">设备 ID 是一串类似 <code>ABC1234-DEFGHIJ-…</code> 的编码，每台设备唯一。它就是两台设备互相认识的"身份证"。</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step">
+    <div class="num">3</div>
+    <div class="body">
+      <h2>桌面端添加手机（先做这步）</h2>
+      <ol>
+        <li>在 SynChat 里点左上角 <b>+</b>。</li>
+        <li>填入<b>手机的设备 ID</b>，备注名填"我的手机"之类，确定。</li>
+        <li>桌面会自动创建一个专属共享文件夹，并把手机加为共享设备。</li>
+      </ol>
+      <div class="ok"><b>为什么要先做这步：</b>桌面主动添加不需要对方确认。反过来如果手机先加桌面，桌面端会弹出待确认请求，而 SynChat 界面没有确认入口，得去网页后台操作——先桌面后手机可以避开这个麻烦。</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step">
+    <div class="num">4</div>
+    <div class="body">
+      <h2>算出文件夹 ID（关键）</h2>
+      <p>桌面端建的文件夹 ID = <code>chat-</code> + <b>手机设备 ID 的前 7 位（大写）</b>。把手机设备 ID 粘进下面，自动算好：</p>
+      <div class="calc">
+        <label for="devid">粘贴手机设备 ID</label>
+        <input id="devid" type="text" placeholder="例如 ABC1234-DEFGHIJ-KLMNOPQ-…" autocomplete="off" spellcheck="false">
+        <div class="out">
+          <span>手机端要填的文件夹 ID</span>
+          <strong id="folderid">chat-（等待输入）</strong>
+        </div>
+        <button class="copy" id="copyBtn">复制文件夹 ID</button>
+      </div>
+      <div class="tip">比如手机设备 ID 是 <code>ABC1234-DEFGHIJ-…</code>，前 7 位是 <code>ABC1234</code>，文件夹 ID 就是 <code>chat-ABC1234</code>。</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step">
+    <div class="num">5</div>
+    <div class="body">
+      <h2>手机端添加桌面</h2>
+      <p>打开 Syncthing-Fork，点 <b>+ → 添加远程设备</b>，填入<b>桌面的设备 ID</b>，保存。两端互加后等几秒，设备列表应显示对方在线。</p>
+      <div class="tip">Syncthing 要求<b>双方都添加对方</b>才能连通。第 3 步桌面加了手机，这一步手机加桌面，两边就齐了。手机上如果弹出"桌面设备想连接"的确认，点接受。</div>
+
+      <h2 style="margin-top:20px">让文件夹连上（二选一）</h2>
+      <p><b>方法一 · 接受邀请（推荐，不用填 ID）：</b>两端连上后，手机端通常会收到桌面共享过来的文件夹提示（"New Folder" / 新文件夹通知）。点开它 → 选一个本地路径（如内部存储的 <code>SynChat</code> 文件夹）→ 接受。文件夹 ID 会自动匹配，最省事。</p>
+
+      <p><b>方法二 · 手动新建（没弹出邀请时用）：</b>点 <b>+ → 添加文件夹</b>，按下面填：</p>
+      <table>
+        <tr><th>项目</th><th>填什么</th></tr>
+        <tr><td>文件夹标签</td><td>随便填，如"SynChat"</td></tr>
+        <tr><td><b>文件夹 ID</b></td><td><b>第 4 步算出的那个，必须一致</b></td></tr>
+        <tr><td>文件夹路径</td><td>手机上选一个目录，如内部存储的 <code>SynChat</code> 文件夹</td></tr>
+        <tr><td>文件夹类型</td><td><b>发送接收</b>（Send &amp; Receive）</td></tr>
+        <tr><td>共享设备</td><td>勾选<b>桌面那台设备</b></td></tr>
+      </table>
+      <div class="warn"><b>注意：</b>手动新建时，Syncthing-Fork 会默认生成一个随机文件夹 ID，一定要<b>改成</b>第 4 步算出的值。一个字符都不能差，否则不会同步——这也是"连上却不传文件"的最常见原因。</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step">
+    <div class="num">6</div>
+    <div class="body">
+      <h2>等待连接，开始传文件</h2>
+      <ul>
+        <li>两端保持应用运行，等几秒到几十秒，SynChat 设备列表的圆点<b>变绿</b>即表示连上了。</li>
+        <li>首次配对需要双方都在线，设备互相发现可能要几分钟，耐心等。</li>
+      </ul>
+      <p><b>桌面 → 手机：</b>在 SynChat 里选中"我的手机"窗口，把文件拖进底部虚线框，文件会同步到手机第 5 步设的文件夹里。</p>
+      <p><b>手机 → 桌面：</b>把文件放进手机那个共享文件夹，桌面对应聊天窗口会出现该文件。</p>
+      <div class="ok">跨网也能传：不在同一局域网时，Syncthing 会自动走加密中继。家里路由器开了 UPnP 的话可以直连，速度更快。</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step">
+    <div class="num">?</div>
+    <div class="body">
+      <h2>连不上怎么办</h2>
+      <table>
+        <tr><th>现象</th><th>排查</th></tr>
+        <tr><td>圆点一直灰</td><td>两端是否都在运行；设备 ID 是否填错（注意别漏字符）；手机是否被电池优化杀掉</td></tr>
+        <tr><td>连上但不传文件</td><td>90% 是<b>文件夹 ID 不一致</b>，回到第 4、5 步核对，一个字符都不能差</td></tr>
+        <tr><td>手机端看不到桌面设备</td><td>确认第 3 步桌面已添加手机；在 Syncthing-Fork 的"远程设备"里刷新</td></tr>
+        <tr><td>速度很慢</td><td>走了中继。在路由器开 UPnP，或给桌面做端口转发 22000/TCP 和 22000/UDP</td></tr>
+        <tr><td>想看桌面 Syncthing 后台</td><td>浏览器打开 <code>http://127.0.0.1:18384</code>，密码填 <code>synchat-local-apikey-2026</code></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  基于开源 Syncthing（MPL-2.0）· 端到端加密 · 文件不经第三方服务器
+</footer>
+
+</div>
+
+<script>
+  var devidInput = document.getElementById('devid');
+  var folderOut = document.getElementById('folderid');
+  var copyBtn = document.getElementById('copyBtn');
+
+  function calc() {
+    var v = (devidInput.value || '').trim().toUpperCase();
+    if (!v) {
+      folderOut.textContent = 'chat-（等待输入）';
+      return '';
+    }
+    var short = v.slice(0, 7);
+    var id = 'chat-' + short;
+    folderOut.textContent = id;
+    return id;
+  }
+
+  devidInput.addEventListener('input', calc);
+
+  copyBtn.addEventListener('click', function () {
+    var id = calc();
+    if (!id || id.indexOf('等待') >= 0) {
+      alert('请先粘贴手机设备 ID');
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = id;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      copyBtn.textContent = '已复制 ✓';
+      setTimeout(function () { copyBtn.textContent = '复制文件夹 ID'; }, 1500);
+    } catch (e) {
+      alert('复制失败，请手动选中：' + id);
+    }
+    document.body.removeChild(ta);
+  });
+</script>
+
+</body>
+</html>
