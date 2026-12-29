@@ -33,17 +33,19 @@ elif [ "$HTTP" != "200" ]; then
 fi
 
 CLONE_URL=$(node -e "console.log(require('/tmp/synchat_repo.json').clone_url)")
-echo "[publish] Remote: $CLONE_URL"
+echo "[publish] Remote: https://github.com/${USER}/${REPO}.git"
 cd "$ROOT"
 git remote remove origin 2>/dev/null || true
-git remote add origin "$CLONE_URL"
-git push -u origin main
+git remote add origin "https://github.com/${USER}/${REPO}.git"
+BASIC_AUTH=$(printf "%s:%s" "$USER" "$TOKEN" | base64 -w0)
+git -c "http.https://github.com/.extraheader=Authorization: Basic ${BASIC_AUTH}" push -u origin main
 
 echo "[publish] Creating release ${TAG}..."
-RELEASE_JSON=$(curl -fsS --max-time 30 "${AUTH[@]}" -X POST -H "Accept: application/vnd.github+json" \
+curl -fsS --max-time 30 "${AUTH[@]}" -X POST -H "Accept: application/vnd.github+json" \
   -H "Content-Type: application/json" "$API/repos/${USER}/${REPO}/releases" \
-  -d "{\"tag_name\":\"${TAG}\",\"name\":\"SynChat ${TAG}\",\"body\":\"聊天式跨网文件互传。详见 README.md 与 docs/。\n\n- Windows：解压免安装版后双击 SynChat.exe\n- Android：安装 SynChat-Android.apk（debug 签名，可与官方版共存）\",\"draft\":false,\"prerelease\":false}")
-UPLOAD_URL=$(node -e "console.log(JSON.parse(process.argv[1]).upload_url.replace('{?name,label}',''))" "$RELEASE_JSON")
+  -d "{\"tag_name\":\"${TAG}\",\"name\":\"SynChat ${TAG}\",\"body\":\"聊天式跨网文件互传。详见 README.md 与 docs/。\\n\\n- Windows：解压免安装版后双击 SynChat.exe\\n- Android：安装 SynChat-Android.apk（debug 签名，可与官方版共存）\",\"draft\":false,\"prerelease\":false}" \
+  > /tmp/synchat_release.json
+UPLOAD_URL=$(node -e "console.log(require('/tmp/synchat_release.json').upload_url.replace('{?name,label}',''))")
 
 for f in "$@"; do
   if [ -f "$f" ]; then
