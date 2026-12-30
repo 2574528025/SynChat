@@ -53,10 +53,12 @@ UPLOAD_URL=$(node -e "console.log(require(process.argv[1]).upload_url.replace('{
 
 for f in "$@"; do
   if [ -f "$f" ]; then
-    echo "[publish] Uploading $(basename "$f")..."
+    ASSET="$(basename "$f")"
+    ASSET_ENC="$(python -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$ASSET")"
+    echo "[publish] Uploading ${ASSET}..."
     curl -fsS --max-time 600 "${AUTH[@]}" -X POST -H "Accept: application/vnd.github+json" \
       -H "Content-Type: application/octet-stream" \
-      --data-binary @"$f" "${UPLOAD_URL}?name=$(basename "$f")" > /dev/null
+      --data-binary @"$f" "${UPLOAD_URL}?name=${ASSET_ENC}" > /dev/null
   else
     echo "[publish] Skip missing asset: $f"
   fi

@@ -52,7 +52,14 @@ SynChat/
     └── selftest.sh / .bat     ← 一键自测并输出 selftest-result.json
 ```
 
-> **成品下载**：Windows 免安装版（`SynChat.exe`）与已签名安卓 APK（`SynChat-Android.apk`）见本仓库 [Releases](../../releases)。二者体积较大（176 MB / 95 MB），不直接纳入 Git 主分支。
+> **成品下载**：见本仓库 [Releases → v1.0.0](../../releases/tag/v1.0.0)（体积较大，不纳入 Git 主分支）：
+>
+> | 资产 | 大小 | SHA256 |
+> |---|---|---|
+> | `SynChat-Windows-portable-v1.0.0.zip` | 117.5 MB | `5a1598ea33b564829eca41750569e94fd089a8a42d51e3ce2f7da323b697931f` |
+> | `SynChat-Android.apk` | 90.5 MB | `d4d1c116543bbf112b9b4211acb1b1b448ef8db6ecd37be34a191f84ff5d356d` |
+>
+> Windows 解压后双击 `SynChat.exe`；安卓 APK 为 debug 签名（可与官方版共存）。
 
 ---
 
