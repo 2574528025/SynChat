@@ -216,6 +216,13 @@ app.whenReady().then(async () => {
         const html = fs.readFileSync(path.join(__dirname, 'src', 'index.html'), 'utf8');
         report.uiLoaded = html.includes('id="deviceList"') && html.includes('id="dropZone"');
         report.rendererJs = fs.existsSync(path.join(__dirname, 'src', 'renderer.js'));
+        try {
+          report.myIdShown = await mainWindow.webContents.executeJavaScript(
+            "document.getElementById('myIdValue').textContent"
+          );
+        } catch (e) {
+          report.myIdShownError = e.message;
+        }
       } catch (e) {
         report.error = e.message;
       }
@@ -240,11 +247,14 @@ app.on('window-all-closed', () => {
 });
 
 ipcMain.handle('get-my-id', async () => {
+  // 界面可能在 Syncthing 尚未监听 18384 时发起请求，先等引擎就绪
+  await waitForSyncthing(15000);
   const s = await httpApi('GET', '/rest/system/status');
   return s.myID;
 });
 
 ipcMain.handle('get-devices', async () => {
+  await waitForSyncthing(15000);
   const [config, connections, status] = await Promise.all([
     httpApi('GET', '/rest/config/devices'),
     httpApi('GET', '/rest/system/connections'),

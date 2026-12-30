@@ -56,7 +56,7 @@ SynChat/
 >
 > | 资产 | 大小 | SHA256 |
 > |---|---|---|
-> | `SynChat-Windows-portable-v1.0.0.zip` | 117.5 MB | `5a1598ea33b564829eca41750569e94fd089a8a42d51e3ce2f7da323b697931f` |
+> | `SynChat-Windows-portable-v1.0.0.zip` | 117.5 MB | `72bf0f41c297af1443d05ff45e87f5050d304f75265c3a2e5070ef412c9e2bdc` |
 > | `SynChat-Android.apk` | 90.5 MB | `d4d1c116543bbf112b9b4211acb1b1b448ef8db6ecd37be34a191f84ff5d356d` |
 >
 > Windows 解压后双击 `SynChat.exe`；安卓 APK 为 debug 签名（可与官方版共存）。

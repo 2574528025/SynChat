@@ -184,11 +184,29 @@ dropZone.addEventListener('drop', (e) => {
   sendFiles(files);
 });
 
+async function refreshMyId() {
+  try {
+    const id = await window.synchat.getMyId();
+    if (id) {
+      myId = id;
+      $('myIdValue').textContent = id;
+      return true;
+    }
+  } catch (e) {}
+  $('myIdValue').textContent = '读取中…';
+  return false;
+}
+
 window.synchat.onEngineStatus((s) => {
   $('engineDot').className = 'status-dot ' + (s.ready ? 'on' : 'err');
   $('engineText').textContent = s.ready
     ? '传输引擎已就绪'
     : '引擎启动失败' + (s.error ? '：' + s.error : '');
+  if (s.ready) {
+    refreshMyId().then((ok) => {
+      if (ok) loadDevices().catch(() => {});
+    });
+  }
 });
 window.synchat.onSyncthingDown(() => {
   $('engineDot').className = 'status-dot err';
@@ -201,12 +219,10 @@ window.synchat.onItemFinished((d) => {
 });
 
 (async function init() {
-  try {
-    myId = await window.synchat.getMyId();
-    $('myIdValue').textContent = myId;
-  } catch (e) {
-    $('myIdValue').textContent = '读取失败';
-  }
-  await loadDevices();
-  setInterval(refreshConnections, 3000);
+  await refreshMyId();
+  await loadDevices().catch(() => {});
+  setInterval(async () => {
+    await refreshConnections();
+    if (!myId) await refreshMyId();
+  }, 3000);
 })();
